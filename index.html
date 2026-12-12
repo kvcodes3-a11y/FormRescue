@@ -1,0 +1,83 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FormRescue | Live demo</title><style>*{box-sizing:border-box} [hidden]{display:none!important} html{color-scheme:dark;min-height:100%;background:linear-gradient(145deg,#101010,#202020 65%,#151515)} body{margin:0;color:#eee;font:14px/1.55 system-ui,sans-serif} button,input,textarea{font:inherit} .shell{max-width:1180px;margin:auto;padding:0 32px} header{border-bottom:1px solid #333;background:#141414} nav{height:68px;display:flex;align-items:center;justify-content:space-between;gap:16px} .brand{display:flex;align-items:center;gap:11px;font-weight:750;letter-spacing:-.5px;font-size:19px}.mark{width:34px;height:34px;border:1px solid #777;border-radius:9px;display:grid;place-items:center;background:linear-gradient(#444,#222)} .mark svg{width:21px} .muted,small{color:#aaa}.mono{font:11px/1.5 ui-monospace,monospace;letter-spacing:1px;text-transform:uppercase;color:#aaa}.hero{padding:46px 0 30px;display:grid;grid-template-columns:1fr 280px;gap:32px;align-items:end} h1{font-size:clamp(34px,5vw,57px);line-height:1.05;letter-spacing:-2.5px;margin:12px 0} p{margin:0} .hero p{color:#aaa;max-width:580px;font-size:16px}.guide{border-left:1px solid #444;padding-left:22px}.guide ol{padding-left:20px;margin:10px 0 0;color:#ccc}.workspace{border:1px solid #424242;border-radius:13px;overflow:hidden;background:#181818;box-shadow:0 20px 50px #0004}.toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 20px;border-bottom:1px solid #383838;flex-wrap:wrap}.actions{display:flex;gap:8px;flex-wrap:wrap}button{cursor:pointer;border:1px solid #505050;border-radius:7px;padding:9px 13px;color:#eee;background:linear-gradient(#333,#252525);transition:background .15s,transform .15s}button:hover{background:#444}button:active{transform:translateY(1px)}button:focus-visible{outline:2px solid #ddd;outline-offset:3px}#fill,#restore{background:#e8e8e8;color:#171717;border-color:#eee;font-weight:650}#fill:hover,#restore:hover{background:white}main{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:#393939}section{background:linear-gradient(150deg,#242424,#1b1b1b);padding:25px;min-width:0;display:flex;flex-direction:column}section+section{background:linear-gradient(150deg,#2d2d2d,#1e1e1e)}.panelhead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}.tag{border:1px solid #555;border-radius:5px;padding:4px 8px;font-size:11px;color:#ccc;white-space:nowrap}h2{font-size:22px;letter-spacing:-.6px;margin:0 0 4px}.description{color:#aaa;margin-bottom:22px;font-size:13px}.progress{height:3px;background:#424242;margin:0 0 20px;border-radius:4px;overflow:hidden}.progress i{display:block;height:100%;width:0;background:#ccc;transition:width .2s}label{display:block;font-size:13px;color:#ddd}input,textarea{display:block;width:100%;margin:6px 0 16px;padding:11px 12px;background:#151515;color:#eee;border:1px solid #494949;border-radius:7px;outline:none}textarea{resize:vertical;min-height:90px}input:focus,textarea:focus{border-color:#bbb;box-shadow:0 0 0 2px #ffffff14}.status{border-top:1px solid #444;padding-top:15px;margin-top:auto;min-height:48px;display:flex;align-items:center;gap:9px;color:#ccc;font-size:13px}.dot{width:8px;height:8px;border:1px solid #aaa;border-radius:50%;flex:none}.protected .dot{background:#ddd}#restore{margin-top:12px;align-self:flex-start}.foot{display:flex;justify-content:space-between;gap:15px;padding:15px 20px;border-top:1px solid #383838;color:#aaa;font-size:12px}.bottom{display:flex;justify-content:space-between;gap:15px;padding:20px 0 35px}.count{font-size:12px;color:#aaa}@media(max-width:720px){.shell{padding:0 16px}.hero{grid-template-columns:1fr;padding:30px 0 22px}.guide{display:none}main{grid-template-columns:1fr}.foot,.bottom{flex-wrap:wrap}section{padding:20px}}@media(prefers-reduced-motion:reduce){*{transition:none!important}}</style></head><body><header><nav class="shell"><span class="brand"><span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M6 3h9l4 4v14H6z M14 3v5h5 M9 14l2 2 5-5"/></svg></span>FormRescue</span><span class="mono">Interactive demo / 01</span></nav></header><article class="shell"><aside class="hero"><span><span class="mono">Form recovery · Live experiment</span><h1>Never start over.</h1><p>Compare a standard scholarship application with one that remembers your progress, even after a refresh.</p></span><aside class="guide"><span class="mono">Try it yourself</span><ol><li>Fill both applications.</li><li>Wait for the saved status, then refresh.</li><li>Restore your protected draft.</li></ol></aside></aside><article class="workspace"><aside class="toolbar"><span><strong>Scholarship application</strong><br><span class="muted">Side-by-side comparison</span></span><span class="actions"><button id="fill">Fill both forms</button><button id="reload">↻ &nbsp;Refresh page</button><button id="reset">Reset demo</button></span></aside><main><section><aside class="panelhead"><span class="mono">01 / Control</span><span class="tag">Unprotected</span></aside><h2>Before the fix</h2><p class="description">A standard form without draft recovery.</p><span class="count" id="count0">0 / 3 fields completed</span><aside class="progress"><i id="bar0"></i></aside><div></div><aside class="status"><span class="dot"></span><b>Autosave off</b></aside></section><section class="protected"><aside class="panelhead"><span class="mono">02 / FormRescue</span><span class="tag">Recovery enabled</span></aside><h2>With FormRescue</h2><p class="description">Your answers are saved as you type.</p><span class="count" id="count1">0 / 3 fields completed</span><aside class="progress"><i id="bar1"></i></aside><div></div><aside class="status"><span class="dot"></span><p id="statusBox" role="status">Autosave on</p></aside><button id="restore" hidden>Restore draft ↗</button></section></main><aside class="foot"><span>Storage: browser-local or tab fallback</span><span>Both forms refresh together</span></aside></article><footer class="bottom"><small>FormRescue / Recovery demonstration</small><small>Demo only. Use fictional details.</small></footer></article><script>
+const $ = id => document.getElementById(id)
+const key = 'formrescue.scholarship.demo'
+const boxes = [...document.querySelectorAll('section div')]
+
+for (const box of boxes) box.innerHTML =
+  '<label>Full name<input autocomplete="off"></label>'+
+  '<label>College<input autocomplete="off"></label>'+
+  '<label>Why are you applying?<textarea autocomplete="off" rows="3"></textarea></label>'
+
+const fields = box => [...box.querySelectorAll('input,textarea')]
+const put = (box,values) => fields(box).forEach((f,i)=>f.value=values[i])
+const msg = text => $('statusBox').textContent=text
+
+let draft, timer
+
+try {
+  draft = JSON.parse(localStorage.getItem(key))
+} catch {}
+
+draft = draft || history.state?.rescue
+
+if (Array.isArray(draft) && draft.length===3) {
+  msg('Draft found! Your answers are ready.')
+  $('restore').hidden=false
+  boxes[1].inert=true
+}
+
+$('restore').onclick=()=>{
+  put(boxes[1],draft)
+  boxes[1].inert=false
+  $('restore').hidden=true
+  msg('✓ All three fields restored')
+}
+
+function save(){
+  const data=fields(boxes[1]).map(f=>f.value)
+  try {
+    localStorage.setItem(key,JSON.stringify(data))
+    msg('✓ All changes saved locally')
+  } catch {
+    try {
+      history.replaceState({rescue:data},'')
+      msg('✓ Saved for refresh in this tab')
+    } catch {
+      msg('Storage blocked. Try Edge.')
+    }
+  }
+}
+
+function changed(){
+  clearTimeout(timer)
+  msg('Saving...')
+  timer=setTimeout(save,500)
+}
+
+boxes[1].oninput=changed
+
+$('fill').onclick=()=>{
+  if (!$('restore').hidden)
+    return msg('Restore your draft or reset first.')
+
+  boxes.forEach(box=>put(box,[
+    'Sam Lee',
+    'Westbridge College',
+    'I need help with tuition for my final year.'
+  ]))
+  changed()
+}
+
+$('reload').onclick=()=>location.reload()
+
+$('reset').onclick=()=>{
+  if (!confirm('Clear this demo draft?')) return
+  clearTimeout(timer)
+  try {localStorage.removeItem(key)} catch {}
+  history.replaceState(null,'')
+  location.reload()
+}
+</script><script>
+function updateProgress(){boxes.forEach((box,i)=>{const n=fields(box).filter(f=>f.value.trim()).length; $('count'+i).textContent=n+' / 3 fields completed'; $('bar'+i).style.width=(n/3*100)+'%';});}
+document.addEventListener('input',updateProgress); document.addEventListener('click',updateProgress); updateProgress();
+</script></body></html>
